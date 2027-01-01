@@ -96,14 +96,15 @@ export default function CosmicScene() {
     ];
 
     // asteroids
-    const asteroidGeo = new THREE.IcosahedronGeometry(0.14, 0);
-    const asteroidMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.95, flatShading: true });
-    const asteroids = new THREE.InstancedMesh(asteroidGeo, asteroidMat, 90);
+    const asteroidGeo = new THREE.IcosahedronGeometry(0.05, 0);
+    const asteroidMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.95, flatShading: true, transparent: true, opacity: 0.45 });
+    const asteroids = new THREE.InstancedMesh(asteroidGeo, asteroidMat, 28);
     const dummy = new THREE.Object3D();
-    for (let i = 0; i < 90; i += 1) {
-      dummy.position.set((Math.random() - 0.5) * 30, (Math.random() - 0.5) * 18, -3 - Math.random() * 9);
+    for (let i = 0; i < 28; i += 1) {
+      const side = Math.random() < 0.5 ? -1 : 1;
+      dummy.position.set(side * (6.5 + Math.random() * 8), (Math.random() - 0.5) * 16, -6 - Math.random() * 8);
       dummy.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
-      const s = 0.45 + Math.random() * 1.7;
+      const s = 0.4 + Math.random() * 0.9;
       dummy.scale.set(s, s * (0.6 + Math.random() * 0.7), s);
       dummy.updateMatrix();
       asteroids.setMatrixAt(i, dummy.matrix);

@@ -1,13 +1,10 @@
 import heroBackground from '../assets/art/hero-astronaut-laptop.webp';
 import hammadPortrait from '../assets/hammad-portrait.jpg';
 import cvPdf from '../assets/Muhammad-Hammad-Matloob-CV.pdf';
-import softwareEdu from '../assets/education/software.svg';
-import electricalEdu from '../assets/education/electrical.svg';
-import scienceEdu from '../assets/education/science.svg';
-import planetFrontend from '../assets/art/planet-frontend.svg';
-import planetBackend from '../assets/art/planet-backend.svg';
-import planetDesign from '../assets/art/planet-design.svg';
-import planetAi from '../assets/art/planet-ai.svg';
+import planetFrontend from '../assets/art/skill-code.webp';
+import planetBackend from '../assets/art/skill-server.webp';
+import planetDesign from '../assets/art/skill-design.webp';
+import planetAi from '../assets/art/skill-ai.webp';
 import artResumeForge from '../assets/art/project-resumeforge.webp';
 import artFlightForge from '../assets/art/project-flightforge.webp';
 import artHammad from '../assets/art/hero-astronaut-laptop.webp';
@@ -98,7 +95,7 @@ export const projectArt = (title = '') => {
   return artHammad;
 };
 
-const educationImages = [softwareEdu, electricalEdu, scienceEdu];
+const educationImages = [planetFrontend, planetAi, planetDesign];
 
 const serviceIcons = [Code2, Atom, Palette, Figma, MonitorSmartphone, Server];
 
@@ -654,7 +651,7 @@ export default function Home() {
             >
               <div className="relative z-10 mx-auto h-24 w-24 overflow-hidden rounded-full shadow-[0_0_42px_rgba(139,92,246,.5)] ring-2 ring-white/25 float-slow">
                 <img
-                  src={educationImages[index] || softwareEdu}
+                  src={educationImages[index] || planetFrontend}
                   alt={`${item.degree} illustration`}
                   className="img-zoom h-full w-full object-cover"
                 />
