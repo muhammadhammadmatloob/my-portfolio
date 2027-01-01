@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Tilt } from './motion.jsx';
 import { ChevronDown, ExternalLink, Github } from 'lucide-react';
-import artResumeForge from '../assets/art/project-resumeforge.svg';
-import artFlightForge from '../assets/art/project-flightforge.svg';
-import artHammad from '../assets/art/project-hammad.svg';
-import artScanner from '../assets/art/project-scanner.svg';
+import artResumeForge from '../assets/art/project-resumeforge.webp';
+import artFlightForge from '../assets/art/project-flightforge.webp';
+import artHammad from '../assets/art/hero-astronaut-laptop.webp';
+import artScanner from '../assets/art/project-scanner.webp';
 
 const artFor = (title = '') => {
   if (/resumeforge/i.test(title)) return artResumeForge;

@@ -1,4 +1,4 @@
-import heroBackground from '../assets/hero-background.jpg';
+import heroBackground from '../assets/art/hero-astronaut-laptop.webp';
 import hammadPortrait from '../assets/hammad-portrait.jpg';
 import cvPdf from '../assets/Muhammad-Hammad-Matloob-CV.pdf';
 import softwareEdu from '../assets/education/software.svg';
@@ -8,10 +8,10 @@ import planetFrontend from '../assets/art/planet-frontend.svg';
 import planetBackend from '../assets/art/planet-backend.svg';
 import planetDesign from '../assets/art/planet-design.svg';
 import planetAi from '../assets/art/planet-ai.svg';
-import artResumeForge from '../assets/art/project-resumeforge.svg';
-import artFlightForge from '../assets/art/project-flightforge.svg';
-import artHammad from '../assets/art/project-hammad.svg';
-import artScanner from '../assets/art/project-scanner.svg';
+import artResumeForge from '../assets/art/project-resumeforge.webp';
+import artFlightForge from '../assets/art/project-flightforge.webp';
+import artHammad from '../assets/art/hero-astronaut-laptop.webp';
+import artScanner from '../assets/art/project-scanner.webp';
 import artSatellite from '../assets/art/art-satellite.svg';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
@@ -497,7 +497,7 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="glass skill-orbit">
+        <div className="glass skill-orbit mx-auto w-full max-w-[680px]">
           <div className="orbit-path orbit-inner" />
           <div className="orbit-path orbit-outer" />
           <div className="skill-portrait absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#facc15_28%,#f97316_58%,#7c2d12)] p-[7px] portrait-pulse">
@@ -511,7 +511,7 @@ export default function Home() {
               {galaxySkills.filter((_, i) => i % 2 === ring).map(({ skill, category }, i, arr) => {
                 const angle = (i / Math.max(arr.length, 1)) * Math.PI * 2 - Math.PI / 2 + ring * 0.5;
                 const radiusX = ring ? 38 : 26;
-                const radiusY = ring ? 40 : 30;
+                const radiusY = ring ? 38 : 28;
                 const Icon = skillIcons[skill] || Sparkles;
                 const ringColor = ringColors[skillGroups.findIndex((g) => g.category === category) % ringColors.length] || '#a78bfa';
                 return (

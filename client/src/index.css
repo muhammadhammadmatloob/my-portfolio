@@ -613,8 +613,8 @@ button.btn-secondary.hidden, a.btn-secondary.hidden { display: none; }
 @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
 
 /* Skills Galaxy reference: generic category planet art, counter-rotating rings */
-.orbit-inner { height: min(330px, 62%); width: min(62%, 640px); }
-.orbit-outer { height: min(480px, 88%); width: min(88%, 980px); }
+.orbit-inner { height: 56%; width: 52%; }
+.orbit-outer { height: 76%; width: 76%; }
 .skill-orbit-rotator.reverse { animation: spinReverse 110s linear infinite; }
 .skill-orbit:hover .skill-orbit-rotator.reverse { animation-play-state: paused; }
 .skill-planet {
