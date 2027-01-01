@@ -200,7 +200,7 @@ export default function Home() {
                 <motion.a href="#projects" className="btn-primary w-full !px-6 min-[430px]:w-auto" whileHover={{ y: -3, scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }}>
                   <Rocket size={19} /> Explore My Universe <ArrowRight size={18} />
                 </motion.a>
-                <motion.a href="/Muhammad-Hammad-Matloob-CV.pdf" download className="btn-secondary w-full !px-6 min-[430px]:w-auto" whileHover={{ y: -3, scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }}>
+                <motion.a href={`${import.meta.env.BASE_URL}Muhammad-Hammad-Matloob-CV.pdf`} download className="btn-secondary w-full !px-6 min-[430px]:w-auto" whileHover={{ y: -3, scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }}>
                   <Download size={19} /> Download CV
                 </motion.a>
               </motion.div>
@@ -235,7 +235,7 @@ export default function Home() {
               </motion.div>
               <motion.div className="absolute inset-0" style={{ x: visualParallaxX, y: visualParallaxY }}>
                 <img
-                  src="/hero-background.jpg"
+                  src={`${import.meta.env.BASE_URL}hero-background.jpg`}
                   alt="Astronaut on the moon looking toward a glowing ringed planet"
                   className="hero-visual float-slow h-full w-full object-cover object-[26%_72%]"
                 />
@@ -289,7 +289,7 @@ export default function Home() {
               </div>
               <div className="pointer-events-none absolute -right-8 bottom-0 top-6 hidden w-[42%] sm:block" aria-hidden="true">
                 <div className="planet absolute right-6 top-2 h-44 w-44 opacity-80" />
-                <img src="/hammad-portrait.jpg" alt="" className="hero-visual absolute bottom-0 right-2 h-[86%] w-full object-cover object-top opacity-90" />
+                <img src={`${import.meta.env.BASE_URL}hammad-portrait.jpg`} alt="" className="hero-visual absolute bottom-0 right-2 h-[86%] w-full object-cover object-top opacity-90" />
                 <div className="orbit-ring bottom-[38%] right-0 h-16 w-full border-violet-300/60" />
               </div>
             </Tilt>
@@ -347,7 +347,7 @@ export default function Home() {
                         <img src={project.imageUrl} alt="" className="img-zoom h-full w-full object-cover" />
                       ) : (
                         <>
-                          <img src="/hero-background.jpg" alt="" className="img-zoom h-full w-full object-cover object-[70%_30%] opacity-80" />
+                          <img src={`${import.meta.env.BASE_URL}hero-background.jpg`} alt="" className="img-zoom h-full w-full object-cover object-[70%_30%] opacity-80" />
                           <span className="absolute inset-0 bg-gradient-to-t from-[#030817]/85 via-transparent to-transparent" />
                           <span className="planet absolute right-4 top-4 h-12 w-12" aria-hidden="true" />
                         </>
@@ -456,7 +456,7 @@ export default function Home() {
           <div className="orbit-path h-[min(470px,86%)] w-[min(92%,980px)]" />
           <div className="skill-portrait absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#facc15_28%,#f97316_58%,#7c2d12)] p-[5px] portrait-pulse">
             <img
-              src="/hammad-portrait.jpg"
+              src={`${import.meta.env.BASE_URL}hammad-portrait.jpg`}
               alt="Muhammad Hammad Matloob"
               className="h-full w-full rounded-full object-cover object-top"
             />
@@ -620,7 +620,7 @@ export default function Home() {
             >
               <div className="relative z-10 mx-auto h-28 w-28 overflow-hidden rounded-full shadow-[0_0_42px_rgba(139,92,246,.5)] ring-2 ring-white/25 min-[430px]:h-36 min-[430px]:w-36">
                 <img
-                  src={['/education/software.svg', '/education/electrical.svg', '/education/science.svg'][index] || '/education/software.svg'}
+                  src={[`${import.meta.env.BASE_URL}education/software.svg`, `${import.meta.env.BASE_URL}education/electrical.svg`, `${import.meta.env.BASE_URL}education/science.svg`][index] || `${import.meta.env.BASE_URL}education/software.svg`}
                   alt={`${item.degree} illustration`}
                   className="img-zoom h-full w-full object-cover"
                 />
