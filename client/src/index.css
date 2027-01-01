@@ -307,8 +307,8 @@ label { font-size: .86rem; font-weight: 700; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 148%;
-  height: 46%;
+  width: 128%;
+  height: 42%;
   border: 2px solid rgba(167, 139, 250, .9);
   border-radius: 999px;
   transform: translate(-50%, -50%) rotate(-18deg);
@@ -468,7 +468,7 @@ body { min-width: 0; overflow-x: clip; }
 #root { min-width: 0; }
 img, svg, video, canvas { max-width: 100%; }
 img { height: auto; }
-img.object-cover, img.h-full { height: 100%; }
+img.h-full { height: 100%; }
 h1, h2, h3, h4, p, li, a, span { overflow-wrap: break-word; }
 .grid > *, .flex > * { min-width: 0; }
 main, section, footer, header { max-width: 100%; }
@@ -549,10 +549,10 @@ input[type='file'] { max-width: 100%; }
   .hero-section { padding-top: 5.5rem; }
   .hero-section h1 { font-size: clamp(2rem, 7vh, 3rem); margin-top: 1rem; }
 }
-/* .btn-primary display must not override Tailwind's hidden (Hire Me is 2xl-only) */
+/* .btn-primary display must not override Tailwind's hidden (Hire Me is xl-only) */
 button.btn-primary.hidden, a.btn-primary.hidden,
 button.btn-secondary.hidden, a.btn-secondary.hidden { display: none; }
-@media (min-width: 1536px) {
+@media (min-width: 1280px) {
   button.btn-primary.hidden { display: inline-flex; }
 }
 

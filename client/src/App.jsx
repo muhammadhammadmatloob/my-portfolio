@@ -12,7 +12,7 @@ function Footer() {
   return (
     <footer className="border-t border-violet-400/20 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] pt-8 sm:px-6">
       <div className="mx-auto grid max-w-[1500px] items-center gap-5 text-center md:grid-cols-[1fr_auto_1fr] md:text-left">
-        <Link to="/" className="inline-flex min-h-11 items-center justify-center gap-2.5 font-display text-xl font-bold md:justify-self-start">
+        <Link to="/" className="inline-flex min-h-11 items-center justify-center gap-3 pl-2 font-display text-xl font-bold md:justify-self-start">
           <PlanetLogo size={36} />
           <span>
             Hammad

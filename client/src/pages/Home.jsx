@@ -12,7 +12,7 @@ import artResumeForge from '../assets/art/project-resumeforge.webp';
 import artFlightForge from '../assets/art/project-flightforge.webp';
 import artHammad from '../assets/art/hero-astronaut-laptop.webp';
 import artScanner from '../assets/art/project-scanner.webp';
-import artSatellite from '../assets/art/art-satellite.svg';
+import aboutAstronaut from '../assets/art/about-astronaut.webp';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
@@ -50,7 +50,6 @@ import {
   Youtube,
   Zap
 } from 'lucide-react';
-import Astronaut from '../components/Astronaut.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import SectionHeading from '../components/SectionHeading.jsx';
 import { Reveal, Tilt, staggerContainer, staggerItem } from '../components/motion.jsx';
@@ -330,7 +329,7 @@ export default function Home() {
           {/* Bento summary row, matching the reference layout */}
           <div className="grid gap-5 pb-5 lg:grid-cols-2">
             <Tilt as="article" className="glass card-hover relative h-full overflow-hidden rounded-[1.6rem] p-5 min-[430px]:p-7 sm:p-8">
-              <div className="relative z-10 max-w-full min-w-0 sm:max-w-[68%]">
+              <div className="relative z-10 max-w-full min-w-0 sm:max-w-[60%]">
                 <h2 className="flex items-center gap-3 font-display text-[clamp(1.35rem,5vw,1.5rem)] font-bold">
                   <User className="text-violet-400" size={27} /> About Me
                 </h2>
@@ -339,10 +338,13 @@ export default function Home() {
                   Learn More <ArrowRight size={16} />
                 </a>
               </div>
-              <div className="pointer-events-none absolute -right-8 bottom-0 top-6 hidden w-[42%] sm:block" aria-hidden="true">
-                <div className="planet absolute right-6 top-2 h-44 w-44 opacity-80" />
-                <img src={hammadPortrait} alt="" className="hero-visual absolute bottom-0 right-2 h-[86%] w-full object-cover object-top opacity-90" />
-                <div className="orbit-ring bottom-[38%] right-0 h-16 w-full border-violet-300/60" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] sm:block" aria-hidden="true">
+                <img
+                  src={aboutAstronaut}
+                  alt=""
+                  className="h-full w-full object-cover object-[50%_30%] opacity-90 [mask-image:linear-gradient(to_right,transparent,black_45%)]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#080f25] via-transparent to-transparent" />
               </div>
             </Tilt>
 
@@ -355,7 +357,7 @@ export default function Home() {
                   View All Skills <ArrowRight size={16} />
                 </a>
               </div>
-              <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} className="mt-5 grid grid-cols-1 gap-2.5 min-[420px]:grid-cols-2 sm:mt-6 sm:grid-cols-3 sm:gap-3 xl:grid-cols-4">
+              <motion.div variants={staggerContainer} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.3 }} className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:grid-cols-3 sm:gap-3">
                 {featuredSkills.map((skill) => {
                   const Icon = skillIcons[skill] || Sparkles;
                   return (
@@ -363,7 +365,7 @@ export default function Home() {
                       <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-gradient-to-br from-violet-500/70 to-blue-600/70 text-white">
                         <Icon size={16} />
                       </span>
-                      <span className="min-w-0 truncate text-sm font-bold">{skill}</span>
+                      <span className="min-w-0 whitespace-nowrap text-[13px] font-bold leading-tight">{skill}</span>
                     </motion.a>
                   );
                 })}
@@ -446,10 +448,8 @@ export default function Home() {
         <SectionHeading eyebrow="About Me" title="The Explorer Behind Hammad" />
         <div className="grid items-center gap-8 lg:grid-cols-[.9fr_1.1fr]">
           <Tilt maxTilt={5} className="glass relative min-h-[380px] overflow-hidden rounded-[2rem] p-5 min-[430px]:p-8 sm:min-h-[430px]">
-            <div className="planet absolute -right-20 -top-20 h-72 w-72" aria-hidden="true" />
-            <div className="orbit-ring bottom-20 left-8 h-28 w-[min(20rem,78%)]" aria-hidden="true" />
-            <img src={artSatellite} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-55" />
-            <Astronaut className="float-slow relative z-10 mx-auto mt-10 h-auto w-full max-w-sm sm:mt-16" />
+            <img src={aboutAstronaut} alt="Astronaut looking toward a glowing ringed planet" className="absolute inset-0 h-full w-full object-cover object-[50%_28%]" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#030817]/85 via-transparent to-transparent" aria-hidden="true" />
             <div className="absolute bottom-4 left-4 right-4 z-20 rounded-3xl border border-white/15 bg-slate-950/55 p-4 text-white backdrop-blur min-[430px]:bottom-6 min-[430px]:left-6 min-[430px]:right-6 min-[430px]:p-5">
               <p className="font-display text-xl font-bold">Mission: build useful digital experiences</p>
               <p className="mt-1 text-sm text-slate-300">Frontend craft, full-stack systems and thoughtful UI/UX.</p>
@@ -510,8 +510,8 @@ export default function Home() {
             <div key={ring} className={`skill-orbit-rotator ${ring ? 'reverse' : ''}`}>
               {galaxySkills.filter((_, i) => i % 2 === ring).map(({ skill, category }, i, arr) => {
                 const angle = (i / Math.max(arr.length, 1)) * Math.PI * 2 - Math.PI / 2 + ring * 0.5;
-                const radiusX = ring ? 38 : 26;
-                const radiusY = ring ? 38 : 28;
+                const radiusX = ring ? 36 : 25;
+                const radiusY = ring ? 35 : 27;
                 const Icon = skillIcons[skill] || Sparkles;
                 const ringColor = ringColors[skillGroups.findIndex((g) => g.category === category) % ringColors.length] || '#a78bfa';
                 return (
@@ -662,7 +662,7 @@ export default function Home() {
               <p className="mt-6 text-sm font-extrabold uppercase tracking-widest text-cyan-300">{item.duration}</p>
               <h3 className="mt-3 font-display text-xl font-bold leading-7">{item.degree}</h3>
               <p className="muted mt-3 break-words leading-7">{item.institution}</p>
-              <span className="mt-5 inline-block rounded-full bg-violet-500/18 px-4 py-2 text-sm font-extrabold text-violet-100">{item.result}</span>
+              <span className="mt-5 inline-block rounded-full border border-violet-400/45 bg-violet-500/25 px-4 py-2 text-sm font-extrabold text-violet-50">{item.result}</span>
             </Tilt>
           ))}
         </div>
@@ -720,8 +720,7 @@ export default function Home() {
         />
         <div className="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
           <Tilt maxTilt={4} className="glass relative h-full overflow-hidden rounded-[2rem] p-5 min-[430px]:p-7 sm:p-9">
-            <div className="planet absolute -bottom-24 -right-20 h-72 w-72 opacity-80" aria-hidden="true" />
-            <img src={artSatellite} alt="" aria-hidden="true" className="relative z-10 mb-2 h-36 w-full rounded-3xl border border-cyan-300/25 object-cover" />
+            <img src={heroBackground} alt="Astronaut on the moon with a laptop looking toward a ringed planet" className="relative z-10 mb-2 h-44 w-full rounded-3xl border border-cyan-300/25 object-cover object-[50%_45%]" />
             <Satellite className="float-slow relative z-10 text-cyan-300" size={44} />
             <h3 className="relative z-10 mt-7 break-words font-display text-[clamp(1.5rem,6vw,1.875rem)] font-bold">{profile.name}</h3>
             <div className="relative z-10 mt-7 grid gap-4">

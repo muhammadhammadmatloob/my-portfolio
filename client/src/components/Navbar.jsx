@@ -85,7 +85,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => goTo(id)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-sm font-semibold transition 2xl:px-4 ${
+                className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-2.5 py-2 text-sm font-semibold transition 2xl:px-4 ${
                   isActive ? 'text-white' : 'muted hover:text-white'
                 }`}
               >
@@ -120,7 +120,7 @@ export default function Navbar() {
               <Moon size={16} />
             </span>
           </button>
-          <button type="button" onClick={() => goTo('contact')} className="btn-primary hidden !min-h-11 !px-4 !py-2 text-sm 2xl:inline-flex">
+          <button type="button" onClick={() => goTo('contact')} className="btn-primary hidden !min-h-11 !px-4 !py-2 text-sm xl:inline-flex">
             Hire Me
           </button>
           <button
