@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#78350f"/></radialGradient>
+    <linearGradient id="bolt" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fff7ed"/><stop offset=".55" stop-color="#facc15"/><stop offset="1" stop-color="#ea580c"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+  <g fill="none" stroke="#451a03" stroke-width="6" opacity=".55">
+    <path d="M36 118h82l34 34h54M364 282h-84l-34-34h-52M66 318h66l30-30M334 82h-62l-30 30"/>
+    <circle cx="36" cy="118" r="9" fill="#fff7ed"/><circle cx="364" cy="282" r="9" fill="#fff7ed"/><circle cx="66" cy="318" r="8" fill="#fde68a"/><circle cx="334" cy="82" r="8" fill="#fde68a"/>
+  </g>
+  <circle cx="200" cy="196" r="104" fill="none" stroke="#fff7ed" stroke-width="5" opacity=".7"/>
+  <circle cx="200" cy="196" r="84" fill="#451a03" opacity=".28"/>
+  <path d="M224 72L128 218h58l-24 104 112-156h-62z" fill="url(#bolt)" stroke="#fff7ed" stroke-width="7" stroke-linejoin="round"/>
+  <text x="200" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="4" fill="#fff7ed">ELECTRICAL</text>
+</svg>

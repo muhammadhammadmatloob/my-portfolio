@@ -1,6 +1,22 @@
 import heroBackground from '../assets/hero-background.jpg';
 import hammadPortrait from '../assets/hammad-portrait.jpg';
 import cvPdf from '../assets/Muhammad-Hammad-Matloob-CV.pdf';
+import reactLogo from '../assets/logos/react.svg';
+import javascriptLogo from '../assets/logos/javascript.svg';
+import html5Logo from '../assets/logos/html5.svg';
+import cssLogo from '../assets/logos/css.svg';
+import tailwindcssLogo from '../assets/logos/tailwindcss.svg';
+import bootstrapLogo from '../assets/logos/bootstrap.svg';
+import nodedotjsLogo from '../assets/logos/nodedotjs.svg';
+import expressLogo from '../assets/logos/express.svg';
+import figmaLogo from '../assets/logos/figma.svg';
+import framerLogo from '../assets/logos/framer.svg';
+import flutterLogo from '../assets/logos/flutter.svg';
+import pythonLogo from '../assets/logos/python.svg';
+import mysqlLogo from '../assets/logos/mysql.svg';
+import softwareEdu from '../assets/education/software.svg';
+import electricalEdu from '../assets/education/electrical.svg';
+import scienceEdu from '../assets/education/science.svg';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
@@ -71,12 +87,15 @@ const skillIcons = {
   'PL/SQL': Database,
 };
 
+// Skill logos bundled locally (Simple Icons, white) so the live site needs no CDN.
 const skillLogos = {
-  'React.js': 'react', JavaScript: 'javascript', HTML5: 'html5', CSS3: 'css',
-  'Tailwind CSS': 'tailwindcss', Bootstrap: 'bootstrap', 'Node.js': 'nodedotjs',
-  'Express.js': 'express', Figma: 'figma', Framer: 'framer', Flutter: 'flutter',
-  Python: 'python', SQL: 'mysql'
+  'React.js': reactLogo, JavaScript: javascriptLogo, HTML5: html5Logo, CSS3: cssLogo,
+  'Tailwind CSS': tailwindcssLogo, Bootstrap: bootstrapLogo, 'Node.js': nodedotjsLogo,
+  'Express.js': expressLogo, Figma: figmaLogo, Framer: framerLogo, Flutter: flutterLogo,
+  Python: pythonLogo, SQL: mysqlLogo
 };
+
+const educationImages = [softwareEdu, electricalEdu, scienceEdu];
 
 const serviceIcons = [Code2, Atom, Palette, Figma, MonitorSmartphone, Server];
 
@@ -489,7 +508,7 @@ export default function Home() {
                   <Icon size={25} aria-hidden="true" />
                   {skillLogos[skill] ? (
                     <img
-                      src={`https://cdn.simpleicons.org/${skillLogos[skill]}/white`}
+                      src={skillLogos[skill]}
                       alt=""
                       loading="lazy"
                       className="skill-logo relative h-6 w-6 object-contain drop-shadow min-[480px]:h-8 min-[480px]:w-8"
@@ -623,7 +642,7 @@ export default function Home() {
             >
               <div className="relative z-10 mx-auto h-28 w-28 overflow-hidden rounded-full shadow-[0_0_42px_rgba(139,92,246,.5)] ring-2 ring-white/25 min-[430px]:h-36 min-[430px]:w-36">
                 <img
-                  src={[`${import.meta.env.BASE_URL}education/software.svg`, `${import.meta.env.BASE_URL}education/electrical.svg`, `${import.meta.env.BASE_URL}education/science.svg`][index] || `${import.meta.env.BASE_URL}education/software.svg`}
+                  src={educationImages[index] || softwareEdu}
                   alt={`${item.degree} illustration`}
                   className="img-zoom h-full w-full object-cover"
                 />
