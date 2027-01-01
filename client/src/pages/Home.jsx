@@ -1,22 +1,18 @@
 import heroBackground from '../assets/hero-background.jpg';
 import hammadPortrait from '../assets/hammad-portrait.jpg';
 import cvPdf from '../assets/Muhammad-Hammad-Matloob-CV.pdf';
-import reactLogo from '../assets/logos/react.svg';
-import javascriptLogo from '../assets/logos/javascript.svg';
-import html5Logo from '../assets/logos/html5.svg';
-import cssLogo from '../assets/logos/css.svg';
-import tailwindcssLogo from '../assets/logos/tailwindcss.svg';
-import bootstrapLogo from '../assets/logos/bootstrap.svg';
-import nodedotjsLogo from '../assets/logos/nodedotjs.svg';
-import expressLogo from '../assets/logos/express.svg';
-import figmaLogo from '../assets/logos/figma.svg';
-import framerLogo from '../assets/logos/framer.svg';
-import flutterLogo from '../assets/logos/flutter.svg';
-import pythonLogo from '../assets/logos/python.svg';
-import mysqlLogo from '../assets/logos/mysql.svg';
 import softwareEdu from '../assets/education/software.svg';
 import electricalEdu from '../assets/education/electrical.svg';
 import scienceEdu from '../assets/education/science.svg';
+import planetFrontend from '../assets/art/planet-frontend.svg';
+import planetBackend from '../assets/art/planet-backend.svg';
+import planetDesign from '../assets/art/planet-design.svg';
+import planetAi from '../assets/art/planet-ai.svg';
+import artResumeForge from '../assets/art/project-resumeforge.svg';
+import artFlightForge from '../assets/art/project-flightforge.svg';
+import artHammad from '../assets/art/project-hammad.svg';
+import artScanner from '../assets/art/project-scanner.svg';
+import artSatellite from '../assets/art/art-satellite.svg';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
@@ -87,12 +83,20 @@ const skillIcons = {
   'PL/SQL': Database,
 };
 
-// Skill logos bundled locally (Simple Icons, white) so the live site needs no CDN.
-const skillLogos = {
-  'React.js': reactLogo, JavaScript: javascriptLogo, HTML5: html5Logo, CSS3: cssLogo,
-  'Tailwind CSS': tailwindcssLogo, Bootstrap: bootstrapLogo, 'Node.js': nodedotjsLogo,
-  'Express.js': expressLogo, Figma: figmaLogo, Framer: framerLogo, Flutter: flutterLogo,
-  Python: pythonLogo, SQL: mysqlLogo
+// Generic category planet art (reference design: no brand logos in the galaxy).
+const categoryArt = [
+  [/front|programming|additional/i, planetFrontend],
+  [/back|full stack/i, planetBackend],
+  [/ui|ux|design/i, planetDesign],
+  [/ai|machine/i, planetAi]
+];
+const artForCategory = (category = '') => (categoryArt.find(([re]) => re.test(category)) || [null, planetFrontend])[1];
+const ringColors = ['#38bdf8', '#2dd4bf', '#f472b6', '#fbbf24', '#a78bfa'];
+export const projectArt = (title = '') => {
+  if (/resumeforge/i.test(title)) return artResumeForge;
+  if (/flightforge/i.test(title)) return artFlightForge;
+  if (/scanner/i.test(title)) return artScanner;
+  return artHammad;
 };
 
 const educationImages = [softwareEdu, electricalEdu, scienceEdu];
@@ -130,6 +134,10 @@ export default function Home() {
     [skillGroups]
   );
   const visibleSkills = skillFilter === 'All' ? allSkills : allSkills.filter((item) => item.category === skillFilter);
+  // Galaxy shows up to 12 planets, balanced across categories so all 4 planet artworks appear.
+  const galaxySkills = skillFilter === 'All'
+    ? skillGroups.flatMap((group) => group.skills.slice(0, 3).map((skill) => ({ skill, category: group.category }))).slice(0, 12)
+    : visibleSkills.slice(0, 12);
   const projectCategories = ['All', ...new Set(projects.map((project) => project.category).filter(Boolean))];
   const visibleProjects = projectFilter === 'All' ? projects : projects.filter((project) => project.category === projectFilter);
   const technologyCount = new Set(allSkills.map((item) => item.skill)).size;
@@ -201,23 +209,67 @@ export default function Home() {
 
   return (
     <main>
-      <section id="home" className="hero-section relative overflow-hidden pt-28 sm:pt-36" onMouseMove={handleHeroMouse} onMouseLeave={resetHeroMouse}>
-        <motion.div className="pointer-events-none absolute -inset-6" style={{ x: bgParallaxX, y: bgParallaxY }} aria-hidden="true">
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_18%,rgba(124,58,237,.42),transparent_52%),radial-gradient(ellipse_at_12%_88%,rgba(37,99,235,.28),transparent_55%)]" />
+      <section id="home" className="hero-section relative overflow-hidden pt-28 sm:pt-32" onMouseMove={handleHeroMouse} onMouseLeave={resetHeroMouse}>
+        {/* Reference hero: ONE large astronaut image right/full-height (desktop), copy left over navy fade */}
+        <motion.div className="pointer-events-none absolute right-0 top-0 hidden h-[780px] w-[70%] lg:block" style={{ x: bgParallaxX, y: bgParallaxY }} aria-hidden="true">
+          <img src={heroBackground} alt="" className="h-full w-full object-cover object-[18%_58%]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,#030817_0%,rgba(3,8,23,.72)_14%,rgba(3,8,23,.22)_42%,transparent_68%),linear-gradient(0deg,#030817_0%,transparent_30%),linear-gradient(180deg,rgba(3,8,23,.5),transparent_28%)]" />
+        </motion.div>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_82%_18%,rgba(124,58,237,.34),transparent_52%),radial-gradient(ellipse_at_8%_88%,rgba(37,99,235,.24),transparent_55%)] lg:hidden" aria-hidden="true" />
+        {/* floating glass chips over the planet (desktop) */}
+        <div className="pointer-events-none absolute right-[34%] top-[210px] z-20 hidden lg:block" aria-hidden="true">
+          <span className="hero-chip float-slow"><Atom size={16} className="text-cyan-300" /> React.js</span>
+        </div>
+        <div className="pointer-events-none absolute right-[6%] top-[330px] z-20 hidden lg:block" aria-hidden="true">
+          <span className="hero-chip float-slow" style={{ animationDelay: '-2s' }}><Figma size={16} className="text-pink-300" /> Figma</span>
+        </div>
+        <div className="pointer-events-none absolute right-[47%] top-[612px] z-20 hidden lg:block" aria-hidden="true">
+          <span className="hero-chip float-slow" style={{ animationDelay: '-4s' }}><Server size={16} className="text-emerald-300" /> Node.js</span>
+        </div>
+        <motion.p
+          initial={{ opacity: 0, rotate: -16, scale: 0.85 }}
+          animate={{ opacity: 1, rotate: -8, scale: 1 }}
+          transition={{ delay: 0.85, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          style={{ x: statsParallaxX }}
+          className="script-font pointer-events-none absolute right-[17%] top-[452px] z-20 hidden text-[2rem] text-violet-100 drop-shadow-[0_2px_14px_rgba(139,92,246,.9)] lg:block"
+          aria-hidden="true"
+        >
+          Dream · Code · Create
+        </motion.p>
+        {/* vertical glass stats card, bottom-right (desktop) */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="visible"
+          style={{ x: statsParallaxX, y: statsParallaxY }}
+          className="glass glass-strong absolute right-[3%] top-[560px] z-20 hidden w-[212px] rounded-3xl p-5 lg:block"
+        >
+          {[
+            [Gem, `${projects.length}+`, 'Projects'],
+            [BriefcaseBusiness, `${experience.length}`, 'Professional Roles'],
+            [Star, '∞', 'Dedication']
+          ].map(([Icon, value, label]) => (
+            <motion.div key={label} variants={staggerItem} className="flex items-center gap-3.5 border-b border-white/10 py-2.5 first:pt-0 last:border-0 last:pb-0">
+              <Icon className="shrink-0 text-cyan-300" size={24} />
+              <span>
+                <span className="block font-display text-xl font-bold leading-6">{value}</span>
+                <span className="muted block text-xs font-semibold">{label}</span>
+              </span>
+            </motion.div>
+          ))}
         </motion.div>
         <div className="ref-shell relative z-10">
-          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[1.05fr_.95fr]">
-            <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ x: textParallaxX }} className="min-w-0 py-4 sm:py-6 lg:py-14">
-              <motion.span variants={staggerItem} className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-violet-400/35 bg-slate-950/35 px-4 py-2 text-left text-[0.82rem] font-semibold leading-snug backdrop-blur sm:text-sm">
+          <div className="lg:min-h-[640px] lg:py-16">
+            <motion.div variants={staggerContainer} initial="hidden" animate="visible" style={{ x: textParallaxX }} className="min-w-0 max-w-[640px] py-4 sm:py-6">
+              <motion.span variants={staggerItem} className="inline-flex max-w-full items-center gap-2.5 rounded-full border border-violet-400/35 bg-slate-950/45 px-4 py-2 text-left text-[0.82rem] font-semibold leading-snug backdrop-blur sm:text-sm">
                 <span className="pulse-dot h-2.5 w-2.5 shrink-0 rounded-full bg-green-400" />
                 {profile.availability}
               </motion.span>
-              <motion.h1 variants={staggerItem} className="mt-6 font-display text-[clamp(2.35rem,11vw,4.9rem)] font-bold leading-[1.04] tracking-[-.03em] sm:mt-7 lg:text-[clamp(3rem,5.6vw,4.9rem)]">
+              <motion.h1 variants={staggerItem} className="mt-6 font-display text-[clamp(2.35rem,11vw,4.9rem)] font-bold leading-[1.04] tracking-[-.03em] sm:mt-7 lg:text-[clamp(3rem,5.2vw,4.9rem)]">
                 Muhammad Hammad <span className="gradient-text">Matloob</span>
               </motion.h1>
-              <motion.p variants={staggerItem} className="mt-4 font-display text-[clamp(1.2rem,5.4vw,2.15rem)] font-semibold leading-snug lg:text-[clamp(1.35rem,2.6vw,2.15rem)]">{profile.title}</motion.p>
-              <motion.p variants={staggerItem} className="muted mt-5 max-w-xl text-base leading-7 sm:text-lg sm:leading-8">{profile.heroDescription}</motion.p>
-
+              <motion.p variants={staggerItem} className="mt-4 font-display text-[clamp(1.2rem,5.4vw,2.15rem)] font-semibold leading-snug lg:text-[clamp(1.35rem,2.4vw,2.15rem)]">{profile.title}</motion.p>
+              <motion.p variants={staggerItem} className="muted mt-5 max-w-xl text-base leading-7 [text-shadow:0_1px_12px_rgba(3,8,23,.9)] sm:text-lg sm:leading-8">{profile.heroDescription}</motion.p>
               <motion.div variants={staggerItem} className="mt-8 flex flex-col gap-3 min-[430px]:flex-row min-[430px]:flex-wrap sm:mt-9 sm:gap-3.5">
                 <motion.a href="#projects" className="btn-primary w-full !px-6 min-[430px]:w-auto" whileHover={{ y: -3, scale: 1.03 }} whileTap={{ scale: 0.96 }} transition={{ type: 'spring', stiffness: 320, damping: 18 }}>
                   <Rocket size={19} /> Explore My Universe <ArrowRight size={18} />
@@ -226,8 +278,23 @@ export default function Home() {
                   <Download size={19} /> Download CV
                 </motion.a>
               </motion.div>
-
-              <motion.div variants={staggerContainer} className="mt-9 flex flex-wrap gap-3" aria-label="Social links">
+              {/* mobile/tablet: astronaut image as rounded 16/10 card below buttons */}
+              <motion.div variants={staggerItem} className="relative mt-8 overflow-hidden rounded-[1.6rem] border border-violet-400/35 shadow-glow lg:hidden">
+                <img src={heroBackground} alt="Astronaut on the moon looking toward a glowing ringed planet" className="aspect-[16/10] w-full object-cover object-[38%_50%]" />
+                <span className="script-font absolute bottom-3 right-4 -rotate-6 text-xl text-violet-100 drop-shadow-[0_2px_10px_rgba(0,0,0,.9)]" aria-hidden="true">Dream · Code · Create</span>
+                <span className="hero-chip absolute left-3 top-3 !py-1.5 text-xs"><Atom size={14} className="text-cyan-300" /> React.js</span>
+                <span className="hero-chip absolute right-3 top-3 !py-1.5 text-xs"><Figma size={14} className="text-pink-300" /> Figma</span>
+              </motion.div>
+              {/* mobile stats: 3-column row */}
+              <motion.div variants={staggerItem} className="glass mt-5 grid grid-cols-3 divide-x divide-white/10 rounded-3xl py-4 text-center lg:hidden">
+                {[[`${projects.length}+`, 'Projects'], [`${experience.length}`, 'Roles'], ['∞', 'Dedication']].map(([value, label]) => (
+                  <span key={label}>
+                    <span className="block font-display text-xl font-bold">{value}</span>
+                    <span className="muted block text-[11px] font-semibold">{label}</span>
+                  </span>
+                ))}
+              </motion.div>
+              <motion.div variants={staggerContainer} className="mt-8 flex flex-wrap gap-3" aria-label="Social links">
                 {socials.map(({ label, href, Icon }) => (
                   <motion.a
                     key={label}
@@ -245,58 +312,21 @@ export default function Home() {
                 ))}
               </motion.div>
             </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 26 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.9, delay: 0.12 }}
-              className="hero-visual-wrap relative mx-auto h-[min(118vw,420px)] w-full max-w-[720px] min-[480px]:h-[460px] sm:h-[520px] lg:h-[600px]"
-            >
-              <motion.div className="absolute right-[2%] top-[1%]" style={{ x: planetParallaxX, y: planetParallaxY }} aria-hidden="true">
-                <div className="planet hero-planet-rotate h-[min(72vw,470px)] w-[min(72vw,470px)] opacity-90" />
-              </motion.div>
-              <motion.div className="absolute inset-0" style={{ x: visualParallaxX, y: visualParallaxY }}>
-                <img
-                  src={heroBackground}
-                  alt="Astronaut on the moon looking toward a glowing ringed planet"
-                  className="hero-visual float-slow h-full w-full object-cover object-[26%_72%]"
-                />
-              </motion.div>
-              <motion.div className="orbit-ring left-[2%] top-[52%] h-36 w-[86%] border-violet-300/60" style={{ x: planetParallaxX }} aria-hidden="true" />
-              <motion.p
-                initial={{ opacity: 0, rotate: -18, scale: 0.8 }}
-                animate={{ opacity: 1, rotate: -9, scale: 1 }}
-                transition={{ delay: 0.85, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-                style={{ x: statsParallaxX }}
-                className="script-font absolute right-[3%] top-[30%] max-w-[70%] text-right text-[clamp(1.15rem,5.5vw,1.875rem)] text-violet-100 drop-shadow-[0_2px_12px_rgba(139,92,246,.8)]"
-                aria-hidden="true"
-              >
-                Dream · Code · Create
-              </motion.p>
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="visible"
-                style={{ x: statsParallaxX, y: statsParallaxY }}
-                className="glass glass-strong absolute bottom-[3%] right-0 w-[min(210px,58vw)] rounded-3xl p-4 min-[430px]:p-5 sm:right-[2%]"
-              >
-                {[
-                  [Gem, `${projects.length}`, projects.length === 1 ? 'Verified Project' : 'Verified Projects'],
-                  [BriefcaseBusiness, `${experience.length}`, 'Professional Roles'],
-                  [Star, `${technologyCount}`, 'Technologies']
-                ].map(([Icon, value, label]) => (
-                  <motion.div key={label} variants={staggerItem} className="flex items-center gap-3.5 border-b border-white/10 py-2.5 first:pt-0 last:border-0 last:pb-0">
-                    <Icon className="shrink-0 text-cyan-300" size={24} />
-                    <span>
-                      <span className="block font-display text-xl font-bold leading-6">{value}</span>
-                      <span className="muted block text-xs font-semibold">{label}</span>
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </motion.div>
           </div>
-
+          {/* tech marquee */}
+          <div className="marquee-wrap mb-8 overflow-hidden rounded-full border border-violet-400/25 bg-slate-950/35 py-3 backdrop-blur" aria-hidden="true">
+            <div className="marquee-track">
+              {[0, 1].map((copy) => (
+                <span key={copy} className="flex shrink-0 items-center gap-8 pr-8">
+                  {featuredSkills.concat(['MongoDB', 'REST API']).map((skill) => (
+                    <span key={`${copy}-${skill}`} className="flex items-center gap-8 whitespace-nowrap text-sm font-bold text-slate-300">
+                      {skill} <Sparkles size={14} className="text-violet-400" />
+                    </span>
+                  ))}
+                </span>
+              ))}
+            </div>
+          </div>
           {/* Bento summary row, matching the reference layout */}
           <div className="grid gap-5 pb-5 lg:grid-cols-2">
             <Tilt as="article" className="glass card-hover relative h-full overflow-hidden rounded-[1.6rem] p-5 min-[430px]:p-7 sm:p-8">
@@ -364,16 +394,9 @@ export default function Home() {
                     href="#projects"
                     className="group h-full overflow-hidden rounded-3xl border border-violet-400/25 bg-slate-950/35 transition-colors hover:border-cyan-300/60"
                   >
-                    <div className="relative h-32 overflow-hidden">
-                      {project.imageUrl ? (
-                        <img src={project.imageUrl} alt="" className="img-zoom h-full w-full object-cover" />
-                      ) : (
-                        <>
-                          <img src={heroBackground} alt="" className="img-zoom h-full w-full object-cover object-[70%_30%] opacity-80" />
-                          <span className="absolute inset-0 bg-gradient-to-t from-[#030817]/85 via-transparent to-transparent" />
-                          <span className="planet absolute right-4 top-4 h-12 w-12" aria-hidden="true" />
-                        </>
-                      )}
+                    <div className="relative h-28 overflow-hidden">
+                      <img src={project.imageUrl || projectArt(project.title)} alt="" className="img-zoom h-full w-full object-cover" />
+                      <span className="absolute inset-0 bg-gradient-to-t from-[#030817]/70 via-transparent to-transparent" />
                       <span className="absolute bottom-3 left-3 rounded-full bg-slate-950/70 px-2.5 py-1 text-[11px] font-extrabold text-cyan-200 backdrop-blur">
                         {project.category}
                       </span>
@@ -425,6 +448,7 @@ export default function Home() {
           <Tilt maxTilt={5} className="glass relative min-h-[380px] overflow-hidden rounded-[2rem] p-5 min-[430px]:p-8 sm:min-h-[430px]">
             <div className="planet absolute -right-20 -top-20 h-72 w-72" aria-hidden="true" />
             <div className="orbit-ring bottom-20 left-8 h-28 w-[min(20rem,78%)]" aria-hidden="true" />
+            <img src={artSatellite} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover opacity-55" />
             <Astronaut className="float-slow relative z-10 mx-auto mt-10 h-auto w-full max-w-sm sm:mt-16" />
             <div className="absolute bottom-4 left-4 right-4 z-20 rounded-3xl border border-white/15 bg-slate-950/55 p-4 text-white backdrop-blur min-[430px]:bottom-6 min-[430px]:left-6 min-[430px]:right-6 min-[430px]:p-5">
               <p className="font-display text-xl font-bold">Mission: build useful digital experiences</p>
@@ -474,53 +498,41 @@ export default function Home() {
         </div>
 
         <div className="glass skill-orbit">
-          <div className="orbit-path h-[min(330px,64%)] w-[min(88%,760px)]" />
-          <div className="orbit-path h-[min(470px,86%)] w-[min(92%,980px)]" />
-          <div className="skill-portrait absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#facc15_28%,#f97316_58%,#7c2d12)] p-[5px] portrait-pulse">
-            <img
-              src={hammadPortrait}
-              alt="Muhammad Hammad Matloob"
-              className="h-full w-full rounded-full object-cover object-top"
-            />
-            <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200/50 bg-slate-950/85 px-3 py-1 text-xs font-extrabold text-amber-100 backdrop-blur">
-              Core Technologies
+          <div className="orbit-path orbit-inner" />
+          <div className="orbit-path orbit-outer" />
+          <div className="skill-portrait absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#fff,#facc15_28%,#f97316_58%,#7c2d12)] p-[7px] portrait-pulse">
+            <img src={hammadPortrait} alt="Muhammad Hammad Matloob" className="h-full w-full rounded-full object-cover object-top" />
+            <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-amber-200/60 bg-slate-950/90 px-3.5 py-1 text-xs font-extrabold tracking-[.22em] text-amber-100 backdrop-blur">
+              HAMMAD
             </span>
           </div>
-          <div className="skill-orbit-rotator">
-          {visibleSkills.map(({ skill }, index) => {
-            const angle = (index / Math.max(visibleSkills.length, 1)) * Math.PI * 2 - Math.PI / 2;
-            const radiusX = index % 2 === 0 ? 32 : 40;
-            const radiusY = index % 2 === 0 ? 33 : 41;
-            const Icon = skillIcons[skill] || Sparkles;
-            return (
-              <button
-                key={skill}
-                type="button"
-                className="skill-planet"
-                style={{
-                  left: `${50 + Math.cos(angle) * radiusX}%`,
-                  top: `${50 + Math.sin(angle) * radiusY}%`
-                }}
-                aria-label={skill}
-                title={skill}
-              >
-                <span className="skill-planet-inner">
-                  <Icon size={25} aria-hidden="true" />
-                  {skillLogos[skill] ? (
-                    <img
-                      src={skillLogos[skill]}
-                      alt=""
-                      loading="lazy"
-                      className="skill-logo relative h-6 w-6 object-contain drop-shadow min-[480px]:h-8 min-[480px]:w-8"
-                      onError={(event) => { event.currentTarget.style.display = 'none'; }}
-                    />
-                  ) : null}
-                  <span>{skill}</span>
-                </span>
-              </button>
-            );
-          })}
-          </div>
+          {[0, 1].map((ring) => (
+            <div key={ring} className={`skill-orbit-rotator ${ring ? 'reverse' : ''}`}>
+              {galaxySkills.filter((_, i) => i % 2 === ring).map(({ skill, category }, i, arr) => {
+                const angle = (i / Math.max(arr.length, 1)) * Math.PI * 2 - Math.PI / 2 + ring * 0.5;
+                const radiusX = ring ? 38 : 26;
+                const radiusY = ring ? 40 : 30;
+                const Icon = skillIcons[skill] || Sparkles;
+                const ringColor = ringColors[skillGroups.findIndex((g) => g.category === category) % ringColors.length] || '#a78bfa';
+                return (
+                  <button
+                    key={skill}
+                    type="button"
+                    className="skill-planet"
+                    style={{ left: `${50 + Math.cos(angle) * radiusX}%`, top: `${50 + Math.sin(angle) * radiusY}%`, '--ring': ringColor }}
+                    aria-label={skill}
+                    title={skill}
+                  >
+                    <span className={`skill-planet-inner ${ring ? 'reverse' : ''}`}>
+                      <img src={artForCategory(category)} alt="" className="skill-planet-art" />
+                      <span className="skill-badge"><Icon size={13} aria-hidden="true" /></span>
+                      <span className="skill-name">{skill}</span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
 
         <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -640,7 +652,7 @@ export default function Home() {
               delay={index * 0.12}
               className="glass card-hover group relative h-full rounded-[1.75rem] p-6 text-center sm:p-7"
             >
-              <div className="relative z-10 mx-auto h-28 w-28 overflow-hidden rounded-full shadow-[0_0_42px_rgba(139,92,246,.5)] ring-2 ring-white/25 min-[430px]:h-36 min-[430px]:w-36">
+              <div className="relative z-10 mx-auto h-24 w-24 overflow-hidden rounded-full shadow-[0_0_42px_rgba(139,92,246,.5)] ring-2 ring-white/25 float-slow">
                 <img
                   src={educationImages[index] || softwareEdu}
                   alt={`${item.degree} illustration`}
@@ -709,7 +721,8 @@ export default function Home() {
         <div className="grid gap-6 lg:grid-cols-[.9fr_1.1fr]">
           <Tilt maxTilt={4} className="glass relative h-full overflow-hidden rounded-[2rem] p-5 min-[430px]:p-7 sm:p-9">
             <div className="planet absolute -bottom-24 -right-20 h-72 w-72 opacity-80" aria-hidden="true" />
-            <Satellite className="float-slow relative z-10 text-cyan-300" size={58} />
+            <img src={artSatellite} alt="" aria-hidden="true" className="relative z-10 mb-2 h-36 w-full rounded-3xl border border-cyan-300/25 object-cover" />
+            <Satellite className="float-slow relative z-10 text-cyan-300" size={44} />
             <h3 className="relative z-10 mt-7 break-words font-display text-[clamp(1.5rem,6vw,1.875rem)] font-bold">{profile.name}</h3>
             <div className="relative z-10 mt-7 grid gap-4">
               {[

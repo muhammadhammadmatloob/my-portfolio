@@ -1,7 +1,18 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Tilt } from './motion.jsx';
-import { ChevronDown, ExternalLink, Github, Rocket } from 'lucide-react';
+import { ChevronDown, ExternalLink, Github } from 'lucide-react';
+import artResumeForge from '../assets/art/project-resumeforge.svg';
+import artFlightForge from '../assets/art/project-flightforge.svg';
+import artHammad from '../assets/art/project-hammad.svg';
+import artScanner from '../assets/art/project-scanner.svg';
+
+const artFor = (title = '') => {
+  if (/resumeforge/i.test(title)) return artResumeForge;
+  if (/flightforge/i.test(title)) return artFlightForge;
+  if (/scanner/i.test(title)) return artScanner;
+  return artHammad;
+};
 
 export default function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false);
@@ -9,16 +20,9 @@ export default function ProjectCard({ project }) {
 
   return (
     <Tilt as="article" className="glass card-hover group h-full overflow-hidden rounded-[1.75rem]">
-      <div className="relative min-h-56 overflow-hidden bg-gradient-to-br from-violet-700 via-blue-700 to-cyan-500">
-        {project.imageUrl ? (
-          <img src={project.imageUrl} alt={`${project.title} screenshot`} className="img-zoom h-56 w-full object-cover" />
-        ) : (
-          <div className="relative grid h-56 place-items-center">
-            <div className="planet float-slow h-36 w-36" aria-hidden="true" />
-            <div className="orbit-ring h-24 w-[min(18rem,82%)]" aria-hidden="true" />
-            <Rocket className="icon-pop absolute text-white drop-shadow-[0_0_18px_rgba(255,255,255,.8)]" size={46} />
-          </div>
-        )}
+      <div className="relative h-44 overflow-hidden sm:h-52">
+        <img src={project.imageUrl || artFor(project.title)} alt={`${project.title} artwork`} className="img-zoom h-full w-full object-cover" />
+        <span className="absolute inset-0 bg-gradient-to-t from-[#030817]/75 via-transparent to-transparent" aria-hidden="true" />
         <span className="absolute left-4 top-4 rounded-full border border-white/30 bg-slate-950/55 px-3 py-1 text-xs font-bold text-white backdrop-blur">
           {project.category}
         </span>

@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { ArrowUp, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
 import Navbar, { PlanetLogo } from './components/Navbar.jsx';
+import CosmicScene from './components/CosmicScene.jsx';
 import Home from './pages/Home.jsx';
 import Admin from './pages/Admin.jsx';
 import { profile } from './data/portfolio.js';
@@ -109,12 +110,35 @@ function ScrollProgressButton() {
   );
 }
 
+function CursorGlow() {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return undefined;
+    const move = (e) => {
+      if (ref.current) ref.current.style.transform = `translate(${e.clientX - 260}px, ${e.clientY - 260}px)`;
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+  return <div ref={ref} className="cursor-glow" aria-hidden="true" />;
+}
+
+function ScrollProgressBar() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 });
+  return <motion.div className="scroll-progress" style={{ scaleX }} aria-hidden="true" />;
+}
+
 export default function App() {
   return (
     <>
       <a href="#home" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:font-bold focus:text-slate-950">
         Skip to content
       </a>
+      <CosmicScene />
+      <CursorGlow />
+      <ScrollProgressBar />
       <div className="cosmos" aria-hidden="true">
         <span className="nebula one" />
         <span className="nebula two" />
