@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%"><stop offset="0" stop-color="#ddd6fe"/><stop offset=".52" stop-color="#8b5cf6"/><stop offset="1" stop-color="#2e1065"/></radialGradient>
+    <linearGradient id="liquid" x1="0" x2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#2563eb"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+  <g fill="none" stroke="#ede9fe" stroke-width="6" opacity=".9">
+    <ellipse cx="200" cy="188" rx="142" ry="54"/>
+    <ellipse cx="200" cy="188" rx="142" ry="54" transform="rotate(60 200 188)"/>
+    <ellipse cx="200" cy="188" rx="142" ry="54" transform="rotate(120 200 188)"/>
+  </g>
+  <g fill="#fff"><circle cx="342" cy="188" r="10"/><circle cx="129" cy="311" r="10" fill="#67e8f9"/><circle cx="129" cy="65" r="10" fill="#f0abfc"/></g>
+  <path d="M178 92h44M188 92v58l-58 112c-10 20 4 42 26 42h88c22 0 36-22 26-42l-58-112V92" fill="rgba(15,23,42,.55)" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M150 238h100l20 38c5 10-2 20-13 20h-114c-11 0-18-10-13-20z" fill="url(#liquid)" opacity=".92"/>
+  <g fill="#ecfeff"><circle cx="182" cy="262" r="8"/><circle cx="214" cy="278" r="6"/><circle cx="228" cy="250" r="5"/></g>
+  <text x="200" y="362" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="6" fill="#ede9fe">SCIENCE</text>
+</svg>
