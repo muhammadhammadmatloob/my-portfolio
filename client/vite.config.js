@@ -7,6 +7,10 @@ export default defineConfig(({ mode }) => {
     // '/' for local/Vercel; '/my-portfolio/' for GitHub Pages (set via VITE_BASE).
     base: env.VITE_BASE || '/',
     plugins: [react()],
+    build: {
+      // Inline hero/portrait/CV as data URIs so GitHub Pages needs no binary uploads.
+      assetsInlineLimit: 2000000
+    },
     server: {
       proxy: {
         '/api': 'http://localhost:5000',
