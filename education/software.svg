@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".48" stop-color="#2563eb"/><stop offset="1" stop-color="#172554"/></radialGradient>
+    <linearGradient id="screen" x1="0" x2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#bg)"/>
+  <g fill="none" stroke="#bfdbfe" stroke-width="5" opacity=".65">
+    <path d="M42 282h74l28-28h52"/><path d="M358 118h-72l-28 28h-48"/><path d="M72 96h58l24 24"/>
+    <circle cx="42" cy="282" r="8" fill="#22d3ee"/><circle cx="358" cy="118" r="8" fill="#22d3ee"/><circle cx="72" cy="96" r="7" fill="#a78bfa"/>
+  </g>
+  <rect x="92" y="104" width="216" height="150" rx="18" fill="url(#screen)" stroke="#93c5fd" stroke-width="6"/>
+  <path d="M70 282h260l24 34H46z" fill="#111827" stroke="#60a5fa" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M150 146l-42 34 42 34M250 146l42 34-42 34M218 138l-36 92" fill="none" stroke="#22d3ee" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff"><circle cx="118" cy="126" r="5"/><circle cx="140" cy="126" r="5" fill="#a78bfa"/><circle cx="162" cy="126" r="5" fill="#22d3ee"/></g>
+  <text x="200" y="356" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5" fill="#dbeafe">SOFTWARE</text>
+</svg>
